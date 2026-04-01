@@ -1,0 +1,23 @@
+# Nix build output
+result
+result-*
+
+# Nix flake lock (optional — remove this line if you want to pin versions)
+# flake.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Secrets (never commit)
+*.secret
+*.key
+*.pem
+!*.pub
