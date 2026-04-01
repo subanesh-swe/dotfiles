@@ -5,9 +5,9 @@ Nix Home Manager config for Linux + Mac. One command sets up everything.
 ## Quick Start
 
 ```bash
-git clone <repo-url> ~/dotfiles && cd ~/dotfiles
-just switch        # Linux (auto-detected)
-just switch-mac    # Mac
+git clone git@github.com:subanesh-swe/dotfiles.git ~/dotfiles && cd ~/dotfiles
+just hm::switch        # Linux (auto-detected)
+just hm::switch-mac    # Mac
 ```
 
 ## Commands
@@ -15,28 +15,28 @@ just switch-mac    # Mac
 Use `just <command>` or run the nix commands directly:
 
 ```bash
-just switch           # Apply config (Linux)
-just switch-mac       # Apply config (Mac)
-just build            # Dry run — build to ./result/, no changes
-just build-mac        # Dry run (Mac)
-just diff             # Diff current vs generated .zshrc/.bashrc
-just diff-mac         # Diff (Mac)
-just generations      # List all generations
-just rollback N       # Rollback to generation N
-just news             # Read home-manager news
-just gc               # Garbage collect old generations (>30 days)
-just fmt              # Format all .nix files
-just check            # Validate flake
-just update           # Update flake inputs (nixpkgs, home-manager)
-just packages         # List installed packages
-just path             # Show home-manager profile path
-just edit             # Open this repo in $EDITOR
+just hm::switch           # Apply config (Linux)
+just hm::switch-mac       # Apply config (Mac)
+just hm::build            # Dry run — build to ./result/, no changes
+just hm::build-mac        # Dry run (Mac)
+just hm::diff             # Diff current vs generated .zshrc/.bashrc
+just hm::diff-mac         # Diff (Mac)
+just hm::generations      # List all generations
+just hm::rollback N       # Rollback to generation N
+just hm::news             # Read home-manager news
+just hm::gc               # Garbage collect old generations (>30 days)
+just hm::fmt              # Format all .nix files
+just hm::check            # Validate flake
+just hm::update           # Update flake inputs (nixpkgs, home-manager)
+just hm::packages         # List installed packages
+just hm::path             # Show home-manager profile path
+just hm::edit             # Open this repo in $EDITOR
 ```
 
 Bootstrap (first run, home-manager not yet installed):
 ```bash
-just bootstrap        # Linux
-just bootstrap-mac    # Mac
+just hm::bootstrap        # Linux
+just hm::bootstrap-mac    # Mac
 ```
 
 Inspect dry run:

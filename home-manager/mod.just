@@ -1,8 +1,5 @@
-# dotfiles — Nix Home Manager config
-# Usage: just <command>
-
-default:
-    @just --list
+# Home Manager — shell configs (zsh, bash, p10k, atuin, fzf, pyenv)
+# Usage: just hm::<command>
 
 # ── Apply ──
 
