@@ -1,26 +1,31 @@
-# dotfiles — Nix Home Manager config
-# Usage: just <command>
-
-default:
-    @just --list
+# Home Manager — shell configs (zsh, bash, p10k, atuin, fzf, pyenv)
+# Usage: just hm::<command>
 
 # ── Apply ──
 
-# Apply config (Linux, auto-detects user)
-switch:
-    home-manager switch --flake .#linux --impure
-
-# Apply config (Mac, auto-detects user)
-switch-mac:
-    home-manager switch --flake .#mac --impure
-
-# First-time apply (backs up existing .zshrc/.bashrc/.profile)
+# First-time apply — uses nix run (no HM needed), backs up existing files
 bootstrap:
     nix run home-manager -- switch --flake .#linux --impure -b backup
 
 # First-time apply (Mac)
 bootstrap-mac:
     nix run home-manager -- switch --flake .#mac --impure -b backup
+
+# Apply config (after bootstrap — HM is on PATH)
+switch:
+    home-manager switch --flake .#linux --impure
+
+# Apply config (Mac)
+switch-mac:
+    home-manager switch --flake .#mac --impure
+
+# Apply config with backup (overwrites backed up as .backup)
+switch-backup:
+    home-manager switch --flake .#linux --impure -b backup
+
+# Apply config with backup (Mac)
+switch-backup-mac:
+    home-manager switch --flake .#mac --impure -b backup
 
 # ── Build / Dry Run ──
 
@@ -34,13 +39,8 @@ build-mac:
 
 # ── Inspect ──
 
-# Diff current .zshrc/.bashrc vs generated
+# Diff current .zshrc/.bashrc vs generated (run build first)
 diff:
-    @echo "=== .zshrc ===" && diff ~/.zshrc result/home-files/.zshrc || true
-    @echo "=== .bashrc ===" && diff ~/.bashrc result/home-files/.bashrc || true
-
-# Diff (Mac)
-diff-mac:
     @echo "=== .zshrc ===" && diff ~/.zshrc result/home-files/.zshrc || true
     @echo "=== .bashrc ===" && diff ~/.bashrc result/home-files/.bashrc || true
 
@@ -96,8 +96,6 @@ check:
 # Format nix files
 fmt:
     find . -name '*.nix' -exec nixfmt {} +
-
-# ── Edit ──
 
 # Open repo in $EDITOR
 edit:
