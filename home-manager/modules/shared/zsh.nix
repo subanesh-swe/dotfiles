@@ -33,6 +33,19 @@
       ];
     };
 
+    # ── Zsh env (.zshenv — sourced for ALL shells) ──
+    # zsh sources .zshenv for *every* invocation, including the
+    # non-interactive, non-login shell that `ssh host <cmd>` runs — which
+    # never touches .zshrc. Tools that probe a host over a one-shot ssh
+    # (e.g. `ssh host nix-instantiate --eval builtins.currentSystem`)
+    # otherwise see no Nix on PATH and fail with exit 127, even though
+    # interactive `ssh host` logins work. Put Nix on PATH here too.
+    envExtra = ''
+      if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+        . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+      fi
+    '';
+
     # ── Zsh init content ──
     initContent = lib.mkMerge [
 

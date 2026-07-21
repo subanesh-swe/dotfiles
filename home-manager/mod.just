@@ -106,9 +106,9 @@ edit:
 # Sync to a remote host and switch
 deploy host:
     rsync -avz --exclude='result' --exclude='.git' ./ {{host}}:~/dotfiles/
-    ssh {{host}} "cd ~/dotfiles && git init && git add -A && nix run home-manager -- switch --flake .#linux --impure -b backup"
+    ssh {{host}} "cd ~/dotfiles && git init && git add -A && /nix/var/nix/profiles/default/bin/nix run home-manager -- switch --flake .#linux --impure -b backup"
 
 # Sync to a remote host (build only, no switch)
 deploy-build host:
     rsync -avz --exclude='result' --exclude='.git' ./ {{host}}:~/dotfiles/
-    ssh {{host}} "cd ~/dotfiles && git init && git add -A && nix run home-manager -- build --flake .#linux --impure"
+    ssh {{host}} "cd ~/dotfiles && git init && git add -A && /nix/var/nix/profiles/default/bin/nix run home-manager -- build --flake .#linux --impure"
